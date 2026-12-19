@@ -9,7 +9,7 @@ Prediction markets like Kalshi translate collective beliefs into implied probabi
 To test this, we paired archived binary macroeconomic contracts from Kalshi with daily CBOE Volatility Index (VIX) readings from FRED across 7-, 14-, and 30-day pre-resolution horizons, evaluating performance across three lenses:
 * **Brier Loss** — Overall probabilistic accuracy
 * **Expected Calibration Error (ECE)** — Systematic alignment between implied probabilities and realized frequencies
-* **Favorite-Longshot Bias** — Tail-risk mispricing on low-probability ($\le `10\%`$) contracts
+* **Favorite-Longshot Bias** — Tail-risk mispricing on low-probability ($`\le 10\%`$) contracts
 
 ---
 
