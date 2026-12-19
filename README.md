@@ -1,17 +1,35 @@
-This is your group repo for your final project for COGS108.
+# Economic Uncertainty and Prediction Market Accuracy
 
-This repository is private, and is only visible to the course instructors and your group mates; it is not visible to anyone else.
+> **Full analysis, visualizations, and statistical findings:** See [`03-FinalProject.ipynb`](./03-FinalProject.ipynb)
 
-Template notebooks for each component are provided. The numbers on the notebook filenames provide the order things are due.  See the syllabus for the due dates in your quarter.
+## Overview
 
-You will be graded based solely on the numbered Jupyter notebooks in this repository.  You will receive your grade and feedback on how to improve via GitHub Issues on this repository. 
+Prediction markets like Kalshi translate collective beliefs into implied probabilities for major macroeconomic releases—such as CPI inflation, Federal Reserve rate decisions, payrolls, and GDP. This project investigates a core question: when financial markets are volatile, do macroeconomic prediction markets become less accurate—especially on low-probability "longshot" outcomes?
 
-We have created a suggested organization for your repo, including directory structures for storing `./data`, `./results`, and for creating `./modules` that your notebooks can import. 
+To test this, we paired archived binary macroeconomic contracts from Kalshi with daily CBOE Volatility Index (VIX) readings from FRED across 7-, 14-, and 30-day pre-resolution horizons, evaluating performance across three lenses:
+* **Brier Loss** — Overall probabilistic accuracy
+* **Expected Calibration Error (ECE)** — Systematic alignment between implied probabilities and realized frequencies
+* **Favorite-Longshot Bias** — Tail-risk mispricing on low-probability ($\le 10\%$) contracts
 
-It's worth noting that `./data` is for storing local copies of the data, but by default this repo is configured to **not** allow you to store common datafiles in GitHub.  This is because GitHub has low limits on maximum file and repo size.  So instead you would download your data direct from its original provider or from your personal cloud storage. There are scripts inside some of the notebooks to download data from any URL to `./data`.  If you wish to remove this limitation and store small data files directly in your GitHub you should edit your `.gitignore` file.
+---
 
-But this is *your* repo. You are free to manage the repo as you see fit, edit this README, add data files anywhere you want, etc. So long as there are the four numbered Jupyter notebooks in place on the due dates with the required information, the rest is up to you. 
+## Data & Methodology
 
-At the final project date there is an option to make your final project visible to others. If you choose this option, your final report (`03-FinalProject.ipynb`), including your names, will be made publicly visible in a collection of this quarter's projects. This repo itself will stay private. 
+* **Data Sources:** Programmatically collected via the [Kalshi Trade API](https://docs.kalshi.com/welcome) (12 settled macroeconomic series) and [FRED (`VIXCLS`)](https://fred.stlouisfed.org/series/VIXCLS).
+* **Pipeline Highlights:** Multi-threaded, rate-limited API ingestion with local disk caching, strict no-lookahead horizon matching, and quote-quality filtering (removing stale, boundary, and wide-spread contracts).
+* **Full Results:** Open [`03-FinalProject.ipynb`](./03-FinalProject.ipynb) to explore the complete data pipeline, exploratory data analysis, calibration diagrams, VIX-band breakdowns, and statistical conclusions.
 
-Also, you are encouraged to share this project after the course and to add it to your portfolio. To keep your own copy of this repo, follow [these instructions](https://docs.google.com/document/d/1_PP-vlsyWjNegGGsmeDB5B-ltjYW1Db14q9dx3HM9e4/edit?usp=sharing)
+---
+
+## Repository Structure
+
+```text
+.
+├── 03-FinalProject.ipynb   # Complete data pipeline, EDA, visualizations, and findings
+├── data/
+│   ├── 00-raw/             # Cached raw API snapshots
+│   └── 02-processed/       # Cleaned forecast, quote, and coverage CSVs
+└── README.md
+```
+
+Originally developed as a collaborative data science project at UC San Diego (COGS 108).
