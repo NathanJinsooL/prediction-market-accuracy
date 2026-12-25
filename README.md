@@ -32,4 +32,3 @@ To test this, we paired archived binary macroeconomic contracts from Kalshi with
 └── README.md
 ```
 
-Originally developed as a collaborative data science project at UC San Diego (COGS 108).
